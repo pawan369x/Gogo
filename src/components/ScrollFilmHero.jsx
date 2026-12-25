@@ -41,7 +41,8 @@ export default function ScrollFilmHero() {
     if (!ctx) return
 
     const low = navigator.deviceMemory && navigator.deviceMemory <= 4
-    const radius = low ? 18 : 30
+    const mobile = window.matchMedia('(max-width: 639px)').matches
+    const radius = mobile ? (low ? 10 : 16) : (low ? 18 : 30)
     const cache = new Map()
     const pending = new Set()
 
@@ -75,12 +76,14 @@ export default function ScrollFilmHero() {
 
     function pump() {
       if (disposed) return
-      for (let d = 0; d <= radius * 2 && pending.size < (low ? 6 : 12); d++) {
+      const concurrentLimit = mobile ? (low ? 3 : 5) : (low ? 6 : 12)
+      for (let d = 0; d <= radius * 2 && pending.size < concurrentLimit; d++) {
         const n = point + direction * (d % 2 ? 1 : -1) * Math.ceil(d / 2)
         if (n < 0 || n > 599 || cache.has(n) || pending.has(n)) continue
         pending.add(n)
         const img = new Image()
         img.decoding = 'async'
+        if (n === 0) img.fetchPriority = 'high'
         img.src = `frames/${String(n).padStart(3, '0')}.webp`
         img
           .decode()
@@ -180,9 +183,16 @@ export default function ScrollFilmHero() {
           width={1280}
           height={720}
           aria-label="Scroll to move through the taxi footage"
-          className="h-full w-full object-cover object-[50%_50%] min-[1200px]:object-[32%_50%]"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
           style={{
-            background: '32% 50%/cover url(frames/000.webp)',
+            width: 'min(100vw, 177.7778dvh)',
+            height: 'min(100dvh, 56.25vw)',
+            aspectRatio: '16 / 9',
+            backgroundImage: 'url(frames/000.webp)',
+            backgroundSize: 'contain',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            touchAction: 'pan-y',
           }}
         />
 
