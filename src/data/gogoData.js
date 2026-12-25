@@ -175,32 +175,32 @@ export const PARAGLIDING_PACKAGES = [
 
 export const GALLERY_ITEMS = [
   {
-    id: 'vid-hero',
-    type: 'video',
+    id: 'img-fleet-1',
+    type: 'image',
     category: 'Taxi & Fleet',
-    title: 'Mountain Highway Drive — Bir Billing',
-    src: '/Clips/01-hero.mp4',
+    title: 'All-Terrain Hill Grip — Bir Billing',
+    src: 'frames/040.webp',
   },
   {
-    id: 'vid-tyre',
-    type: 'video',
-    category: 'Taxi & Fleet',
-    title: 'All-Terrain Hill Grip',
-    src: '/Clips/02-tyre.mp4',
-  },
-  {
-    id: 'vid-driver1',
-    type: 'video',
+    id: 'img-fleet-2',
+    type: 'image',
     category: 'Taxi & Fleet',
     title: 'Local Expert Drivers on Duty',
-    src: '/Clips/03-driver.mp4',
+    src: 'frames/260.webp',
   },
   {
-    id: 'vid-driver2',
-    type: 'video',
+    id: 'img-fleet-3',
+    type: 'image',
     category: 'Taxi & Fleet',
-    title: 'Smooth Valley Transfers',
-    src: '/Clips/04-driver.mp4',
+    title: 'Scenic Bir Landing Site Arrival',
+    src: 'frames/480.webp',
+  },
+  {
+    id: 'img-fleet-4',
+    type: 'image',
+    category: 'Taxi & Fleet',
+    title: 'GOGO Fleet at Bir Chowgan',
+    src: 'frames/540.webp',
   },
   {
     id: 'img-para-1',
@@ -243,5 +243,62 @@ export const GALLERY_ITEMS = [
     category: 'Camping',
     title: 'Morning Coffee Outside the Tent',
     src: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1200&q=80',
+  },
+]
+
+export const FAQ_ITEMS = [
+  {
+    id: 'para-best-time',
+    category: 'Paragliding',
+    q: 'What is the best time for Paragliding in Bir Billing?',
+    a: 'March to June and September to November offer the cleanest thermals and clearest Dhauladhar mountain views. Flights operate daily between 7:00 AM and 5:00 PM depending on wind conditions.',
+  },
+  {
+    id: 'para-experience',
+    category: 'Paragliding',
+    q: 'Do I need any prior experience for Tandem Paragliding?',
+    a: 'No experience is required at all. Your government-certified tandem pilot handles the entire takeoff, flight, and landing. You only need to take a few running steps at Billing Takeoff (2,400m) and wear closed shoes.',
+  },
+  {
+    id: 'para-weight',
+    category: 'Paragliding',
+    q: 'What are the age and weight limits for Paragliding?',
+    a: 'Flyers generally between 14 to 65 years old and 30 kg to 95 kg can fly safely. For flyers above 90 kg, the pilot checks wind speed on-site for a safe takeoff.',
+  },
+  {
+    id: 'para-gopro',
+    category: 'Paragliding',
+    q: 'Is GoPro video included in the Paragliding package?',
+    a: 'Our Cross-Country and Acro packages include GoPro 4K footage. For the Classic Tandem flight, GoPro video can be added on-site or while booking, and raw clips are transferred directly to your phone after landing.',
+  },
+  {
+    id: 'taxi-fares',
+    category: 'Taxi & Transfers',
+    q: 'What are your fixed taxi fares from Bir?',
+    a: 'Bir to Baijnath (13 km) is ₹600, Bir to Billing Takeoff is ₹700, Bir to Palampur is ₹1,200, Bir to Dharamshala is ₹2,200, and Bir to Kangra Airport (Gaggal) is ₹2,500. Full route fares are listed on our Taxi page.',
+  },
+  {
+    id: 'taxi-airport',
+    category: 'Taxi & Transfers',
+    q: 'Do you provide 24/7 pickup from Kangra Airport or Pathankot?',
+    a: 'Yes! Our Swift Dzire, Maruti Alto, and 7-seater Maruti Eeco cabs operate 24/7 for Kangra Airport (Gaggal), Pathankot Railway Station, Dharamshala, Chandigarh, and Delhi pickups.',
+  },
+  {
+    id: 'trek-beginners',
+    category: 'Trekking',
+    q: 'Which trek is best for beginners in Bir Billing?',
+    a: 'The Gunehar Waterfall & Monastery Trail (4 hours) and the Rajgundha Valley Trek (2D/1N) are beginner-friendly with scenic pine forests, river views, and local mountain guides.',
+  },
+  {
+    id: 'camp-amenities',
+    category: 'Camping',
+    q: 'What is included in your Mountain Camping stays?',
+    a: 'All camping packages include weatherproof alpine tents or luxury domes, cozy sleeping bags/bedding, evening bonfire, dinner, morning tea, and breakfast.',
+  },
+  {
+    id: 'booking-advance',
+    category: 'Booking & Safety',
+    q: 'How do I book and what if weather cancels my flight?',
+    a: 'You can book via our Contact page, Plan Trip builder, or directly on WhatsApp (+91 82788 86495). If a flight is cancelled due to weather/wind, we either reschedule your slot or refund 100% of the flight amount.',
   },
 ]

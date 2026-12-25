@@ -19,7 +19,7 @@ body {
   min-width: 320px;
   background-color: #080D12;
   color: #F9EBD1;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 button, a { font: inherit; }

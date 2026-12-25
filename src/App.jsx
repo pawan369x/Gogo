@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
@@ -10,6 +10,7 @@ import ParaglidingPage from './pages/ParaglidingPage'
 import GalleryPage from './pages/GalleryPage'
 import PlanTripPage from './pages/PlanTripPage'
 import ContactPage from './pages/ContactPage'
+import FaqPage from './pages/FaqPage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -21,7 +22,7 @@ function ScrollToTop() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ScrollToTop />
       <div className="flex min-h-screen flex-col bg-[#080D12] text-[#F9EBD1]">
         <Navbar />
@@ -35,12 +36,13 @@ function App() {
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/plan-trip" element={<PlanTripPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/faq" element={<FaqPage />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </main>
         <Footer />
       </div>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 

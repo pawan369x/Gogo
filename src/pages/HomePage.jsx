@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import {
   ArrowUpRight, Car, Mountain, Tent, Wind, ShieldCheck,
-  MapPin, Star, Clock, Users, CheckCircle2, MessageCircle, Compass,
+  Star, Clock, Users, CheckCircle2, Compass,
 } from 'lucide-react'
-import { COLORS, TAXI_FLEET, getWhatsAppUrl } from '../data/gogoData'
-import { EASE_OUT, FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
+import { COLORS, TAXI_FLEET } from '../data/gogoData'
+import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
+import ScrollFilmHero from '../components/ScrollFilmHero'
 
 const services = [
   {
@@ -52,135 +52,29 @@ const stats = [
 export default function HomePage() {
   return (
     <div style={{ backgroundColor: COLORS.bg, color: COLORS.cream }}>
-      {/* HERO SECTION WITH LOCAL VIDEO */}
-      <section className="relative flex min-h-screen items-center overflow-hidden pt-32 pb-20">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 h-full w-full object-cover opacity-40"
-          src="/Clips/01-hero.mp4"
-        />
-        <div
-          className="absolute inset-0"
+      {/* GOGO v3 SCROLL-DRIVEN 600-FRAME HERO RIGHT BELOW NAVBAR */}
+      <ScrollFilmHero />
+
+      {/* STATS BAR — slides cleanly over the hero as soon as car scroll finishes */}
+      <section className="relative z-10 -mt-6 rounded-t-[32px] bg-[#080D12] mx-auto max-w-7xl px-6 pt-12 shadow-[0_-24px_60px_rgba(8,13,18,0.95)]">
+        <FadeInUp
+          className="grid grid-cols-2 gap-4 rounded-3xl border p-6 backdrop-blur-xl sm:grid-cols-4"
           style={{
-            background:
-              'radial-gradient(circle at 18% 25%, rgba(112,199,171,0.18), transparent 45%), radial-gradient(circle at 82% 70%, rgba(239,30,36,0.15), transparent 45%), linear-gradient(180deg, rgba(8,13,18,0.55) 0%, rgba(8,13,18,0.85) 75%, #080D12 100%)',
+            backgroundColor: 'rgba(12,20,27,0.85)',
+            borderColor: 'rgba(112,199,171,0.22)',
           }}
-        />
-
-        <div className="relative mx-auto w-full max-w-7xl px-6">
-          <div className="max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: EASE_OUT }}
-              className="mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-wider backdrop-blur-md"
-              style={{
-                backgroundColor: 'rgba(112,199,171,0.12)',
-                borderColor: 'rgba(112,199,171,0.38)',
-                color: COLORS.mint,
-              }}
-            >
-              <MapPin size={13} /> Bir Billing • Himachal Pradesh
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.08, ease: EASE_OUT }}
-              className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl"
-            >
-              Ride the Hills.{' '}
-              <span
-                className="bg-clip-text text-transparent"
-                style={{ backgroundImage: `linear-gradient(120deg, ${COLORS.mint}, #B6F0DC)` }}
-              >
-                Touch the Sky.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.16, ease: EASE_OUT }}
-              className="mt-6 max-w-2xl text-base leading-relaxed sm:text-lg"
-              style={{ color: 'rgba(249,235,209,0.8)' }}
-            >
-              Your complete local partner in Bir Billing for reliable hill taxis, tandem paragliding flights,
-              guided Himalayan treks, and starlit mountain camping.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.24, ease: EASE_OUT }}
-              className="mt-9 flex flex-wrap items-center gap-4"
-            >
-              <Link
-                to="/plan-trip"
-                className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
-                style={{
-                  background: `linear-gradient(120deg, ${COLORS.red}, ${COLORS.redDark})`,
-                  boxShadow: '0 12px 32px rgba(239,30,36,0.38)',
-                  textDecoration: 'none',
-                }}
-              >
-                Plan Your Trip <ArrowUpRight size={16} />
-              </Link>
-
-              <Link
-                to="/paragliding"
-                className="inline-flex items-center gap-2 rounded-full border px-7 py-3.5 text-sm font-semibold backdrop-blur-md transition-all hover:bg-[#70C7AB]/15"
-                style={{
-                  borderColor: 'rgba(112,199,171,0.45)',
-                  color: COLORS.mint,
-                  textDecoration: 'none',
-                }}
-              >
-                Book Paragliding <Wind size={16} />
-              </Link>
-
-              <a
-                href={getWhatsAppUrl('Hi GOGO Tour & Travel! I want to inquire about a Bir Billing trip.')}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border px-6 py-3.5 text-sm font-semibold transition-all hover:bg-[#25D366]/15"
-                style={{
-                  borderColor: 'rgba(37,211,102,0.45)',
-                  color: '#25D366',
-                  textDecoration: 'none',
-                }}
-              >
-                <MessageCircle size={16} /> WhatsApp
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Stats Bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.32, ease: EASE_OUT }}
-            className="mt-16 grid grid-cols-2 gap-4 rounded-3xl border p-6 backdrop-blur-xl sm:grid-cols-4"
-            style={{
-              backgroundColor: 'rgba(12,20,27,0.75)',
-              borderColor: 'rgba(112,199,171,0.22)',
-            }}
-          >
-            {stats.map((s) => (
-              <div key={s.label} className="px-2">
-                <div className="text-2xl font-bold sm:text-3xl" style={{ color: COLORS.mint }}>
-                  {s.value}
-                </div>
-                <div className="mt-1 text-xs sm:text-sm" style={{ color: 'rgba(249,235,209,0.68)' }}>
-                  {s.label}
-                </div>
+        >
+          {stats.map((s) => (
+            <div key={s.label} className="px-2">
+              <div className="text-2xl font-bold sm:text-3xl" style={{ color: COLORS.mint }}>
+                {s.value}
               </div>
-            ))}
-          </motion.div>
-        </div>
+              <div className="mt-1 text-xs sm:text-sm" style={{ color: 'rgba(249,235,209,0.68)' }}>
+                {s.label}
+              </div>
+            </div>
+          ))}
+        </FadeInUp>
       </section>
 
       {/* SERVICES DIRECTORY */}
@@ -374,10 +268,10 @@ export default function HomePage() {
 
           <div className="grid grid-cols-2 gap-4 lg:col-span-6">
             <FadeInUp delay={0.1} className="overflow-hidden rounded-3xl border" style={{ borderColor: 'rgba(112,199,171,0.25)' }}>
-              <video autoPlay loop muted playsInline className="h-64 w-full object-cover sm:h-80" src="/Clips/03-driver.mp4" />
+              <img className="h-64 w-full object-cover sm:h-80" src="frames/260.webp" alt="GOGO experienced hill driver" />
             </FadeInUp>
             <FadeInUp delay={0.2} className="mt-8 overflow-hidden rounded-3xl border" style={{ borderColor: 'rgba(112,199,171,0.25)' }}>
-              <video autoPlay loop muted playsInline className="h-64 w-full object-cover sm:h-80" src="/Clips/04-driver.mp4" />
+              <img className="h-64 w-full object-cover sm:h-80" src="frames/540.webp" alt="GOGO fleet at Bir Landing Site" />
             </FadeInUp>
           </div>
         </div>
