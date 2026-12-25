@@ -1,0 +1,367 @@
+.gogo-nav-shell {
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  color: #fff;
+  transition: height 280ms ease, padding 280ms ease;
+  pointer-events: none;
+}
+
+.gogo-nav {
+  position: relative;
+  width: min(1380px, 100%);
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0 10px 0 14px;
+  background: transparent;
+  transition: width 280ms ease, height 280ms ease, padding 280ms ease,
+    border-color 280ms ease, background 280ms ease, box-shadow 280ms ease;
+  pointer-events: auto;
+}
+
+.gogo-nav-shell.is-scrolled {
+  height: 76px;
+  padding: 8px 18px;
+}
+
+.gogo-nav-shell.is-scrolled .gogo-nav {
+  width: min(1180px, calc(100% - 36px));
+  height: 60px;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(8, 12, 12, 0.72);
+  box-shadow: 0 14px 45px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.gogo-brand {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  text-decoration: none;
+  transition: height 280ms ease;
+}
+
+.gogo-logo {
+  width: 118px;
+  height: 64px;
+  object-fit: contain;
+  object-position: left center;
+  transition: width 280ms ease, height 280ms ease;
+}
+
+.is-scrolled .gogo-brand,
+.is-scrolled .gogo-logo {
+  height: 48px;
+}
+
+.is-scrolled .gogo-logo {
+  width: 94px;
+}
+
+.gogo-desktop-links {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.25vw, 24px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.gogo-nav-link {
+  position: relative;
+  padding: 10px 0 8px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 180ms ease;
+}
+
+.gogo-nav-link::after {
+  content: '';
+  position: absolute;
+  right: 100%;
+  bottom: 0;
+  left: 0;
+  height: 1.5px;
+  background: #d4af37;
+  transition: right 220ms ease;
+}
+
+.gogo-nav-link:hover,
+.gogo-nav-link.is-active {
+  color: #d4af37;
+}
+
+.gogo-nav-link:hover::after,
+.gogo-nav-link.is-active::after {
+  right: 0;
+}
+
+.gogo-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.gogo-book-button,
+.gogo-mobile-book {
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f7d77a 0%, #c99a28 100%);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.12);
+  color: #111;
+  font-size: 12px;
+  font-weight: 900;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.gogo-book-button {
+  min-width: 116px;
+  padding: 0 20px;
+}
+
+.gogo-book-button:hover,
+.gogo-mobile-book:hover {
+  transform: scale(1.04);
+  filter: brightness(1.08);
+}
+
+.gogo-whatsapp {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.gogo-whatsapp:hover {
+  transform: scale(1.04);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.gogo-whatsapp svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+
+.is-scrolled .gogo-book-button,
+.is-scrolled .gogo-whatsapp {
+  height: 44px;
+}
+
+.is-scrolled .gogo-book-button {
+  min-width: 106px;
+}
+
+.is-scrolled .gogo-whatsapp {
+  width: 44px;
+}
+
+.gogo-menu-button,
+.gogo-close-button {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.gogo-mobile-menu {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  visibility: hidden;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.12), transparent 24rem),
+    rgba(5, 8, 8, 0.98);
+  opacity: 0;
+  transition: opacity 260ms ease, visibility 260ms ease;
+}
+
+.gogo-mobile-menu.is-open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.gogo-close-button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  place-items: center;
+}
+
+.gogo-close-button span {
+  position: absolute;
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.gogo-close-button span:last-child {
+  transform: rotate(-45deg);
+}
+
+.gogo-mobile-links {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 76px 28px 32px;
+}
+
+.gogo-mobile-links > a {
+  width: max-content;
+  max-width: 100%;
+  color: #fff;
+  font-size: clamp(31px, 9vw, 52px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  transform: translateY(18px);
+  opacity: 0;
+  transition: color 180ms ease;
+}
+
+.gogo-mobile-menu.is-open .gogo-mobile-links > a {
+  animation: gogo-link-in 480ms cubic-bezier(.2,.75,.25,1) forwards;
+  animation-delay: calc(100ms + var(--menu-index) * 55ms);
+}
+
+.gogo-mobile-links > a.is-active {
+  color: #d4af37;
+}
+
+.gogo-mobile-links .gogo-mobile-book {
+  width: 100%;
+  max-width: 280px;
+  height: 58px;
+  margin-top: 18px;
+  color: #111;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  transform: translateY(18px);
+}
+
+@keyframes gogo-link-in {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1180px) {
+  .gogo-desktop-links {
+    gap: 10px;
+  }
+
+  .gogo-nav-link {
+    font-size: 9.5px;
+  }
+}
+
+@media (max-width: 900px) {
+  .gogo-nav-shell,
+  .gogo-nav-shell.is-scrolled {
+    height: 64px;
+    padding: 8px 14px;
+  }
+
+  .gogo-nav {
+    height: 48px;
+  }
+
+  .gogo-nav-shell.is-scrolled .gogo-nav {
+    width: calc(100% - 4px);
+    height: 48px;
+  }
+
+  .gogo-brand,
+  .gogo-logo {
+    height: 44px;
+  }
+
+  .gogo-logo {
+    width: 96px;
+  }
+
+  .is-scrolled .gogo-brand,
+  .is-scrolled .gogo-logo {
+    height: 40px;
+  }
+
+  .is-scrolled .gogo-logo {
+    width: 88px;
+  }
+
+  .gogo-desktop-links,
+  .gogo-actions {
+    display: none;
+  }
+
+  .gogo-menu-button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-content: center;
+    gap: 6px;
+  }
+
+  .gogo-menu-button span {
+    width: 23px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+  }
+
+  .gogo-close-button {
+    display: grid;
+  }
+}
+
+@media (max-width: 380px) {
+  .gogo-nav-shell {
+    padding-inline: 10px;
+  }
+
+  .gogo-logo {
+    width: 86px;
+  }
+}
