@@ -6,7 +6,7 @@ import {
 import { COLORS, TAXI_FLEET } from '../data/gogoData'
 import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import ScrollFilmHero from '../components/ScrollFilmHero'
-import RideBookingCard from '../components/RideBookingCard'
+import BookRide from '../components/BookRide'
 
 const services = [
   {
@@ -56,7 +56,7 @@ export default function HomePage() {
       {/* GOGO v3 SCROLL-DRIVEN 600-FRAME HERO RIGHT BELOW NAVBAR */}
       <ScrollFilmHero />
 
-      <RideBookingCard />
+      <BookRide />
 
       {/* STATS BAR — slides cleanly over the hero as soon as car scroll finishes */}
       <section className="relative z-10 -mt-6 rounded-t-[32px] bg-[#080D12] mx-auto max-w-7xl px-6 pt-12 shadow-[0_-24px_60px_rgba(8,13,18,0.95)]">
