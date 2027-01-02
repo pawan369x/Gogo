@@ -10,6 +10,7 @@ import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPri
 import ScrollHero from '../components/ScrollHero'
 import BookRide from '../components/BookRide'
 import ScrollServicesShowcase from '../components/ScrollServicesShowcase'
+import TestimonialScroll from '../components/TestimonialScroll'
 
 const services = [
   {
@@ -277,7 +278,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-2 gap-4 lg:col-span-6">
             <FadeInUp delay={0.1} className="overflow-hidden rounded-3xl border" style={{ borderColor: 'rgba(112,199,171,0.25)' }}>
-              <img loading="lazy" className="h-64 w-full object-cover sm:h-80" src="/frames/260.webp" alt="GOGO Tour and Travel experienced local hill driver in Bir Billing" />
+              <img loading="lazy" className="h-64 w-full object-cover object-center sm:h-80" src="/images/gogo-driver-bir.jpg" alt="GOGO Tour and Travel experienced local hill driver in Bir Billing" />
             </FadeInUp>
             <FadeInUp delay={0.2} className="mt-8 overflow-hidden rounded-3xl border" style={{ borderColor: 'rgba(112,199,171,0.25)' }}>
               <img loading="lazy" className="h-64 w-full object-cover object-center sm:h-80" src="/images/gogo-alto-bir.jpg" alt="GOGO Tour and Travel white Maruti Alto taxi with Dhauladhar mountains in Bir Billing" />
@@ -285,6 +286,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* TESTIMONIALS */}
+      <TestimonialScroll />
 
       {/* CTA BANNER */}
       <section className="mx-auto max-w-7xl px-6 pb-20">

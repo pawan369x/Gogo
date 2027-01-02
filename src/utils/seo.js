@@ -1,5 +1,5 @@
 const SITE_URL = 'https://gogotourtravles.com'
-const DEFAULT_IMAGE = `${SITE_URL}/frames/000.webp`
+const DEFAULT_IMAGE = `${SITE_URL}/images/taxi-fleet-real.jpg`
 
 function upsertMeta(attrName, attrValue, content) {
   let el = document.head.querySelector(`meta[${attrName}="${attrValue}"]`)
